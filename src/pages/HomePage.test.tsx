@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { HomePage } from "./HomePage";
 
-// 共通関数：　HomePageをRouterが存在する前提のテスト用React環境で描画するためのもの
+// Router前提のHomePageを描画するためのテスト用helper
 const renderHomePage = () =>
   render(
     <MemoryRouter>
