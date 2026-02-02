@@ -47,6 +47,8 @@ export const fetchWeatherForecast = async (
     APPID: apiKey,
   });
 
+  // サーバーが応答しない場合UIが長時間ハングするため、その対応が必要ですが、
+  // 構成のシンプルさを優先し、タイムアウト制御やエラークラスの抽象化は行っていません
   const response = await fetch(`${BASE_URL}?${params.toString()}`);
 
   if (!response.ok) {
@@ -58,4 +60,4 @@ export const fetchWeatherForecast = async (
 
   const data: unknown = await response.json();
   return WeatherForecastResponseSchema.parse(data);
-};
+};;
