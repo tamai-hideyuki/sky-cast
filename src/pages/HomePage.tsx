@@ -3,7 +3,13 @@ import { Link } from "react-router-dom";
 import { PREFECTURES } from "@/constants/prefecture";
 import { Card, CardContent } from "@/components/ui/card";
 
-// asChileにしとくか、propsをどうするかで悩んでいる
+/**
+ * 設計メモ：
+ * - HomePage はリンク一覧として実装
+ * - 現時点では Link を主、Card を装飾として扱う
+ * - Card が遷移以外の操作を持つ場合は asChild を検討
+ * - Card の再利用が発生した場合は props コンポーネント化を検討
+ */
 export const HomePage = () => {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-4">
