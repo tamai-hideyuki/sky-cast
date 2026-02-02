@@ -29,7 +29,7 @@ type WeatherPageViewProps =
 export const WeatherPageView = (props: WeatherPageViewProps) => {
   if (props.status === "loading") {
     return (
-      <div className="container mx-auto max-w-md p-4">
+      <div className="min-h-screen flex flex-col items-center justify-center p-4">
         <div className="flex flex-col gap-2">
           {Array.from({ length: 5 }).map((_, i) => (
             <Skeleton key={i} className="h-20 w-full" />
@@ -42,10 +42,10 @@ export const WeatherPageView = (props: WeatherPageViewProps) => {
   // 判定ロジック自体はContainer側に任せて、Viewは結果だけを受け取るようにする
   if (props.status === "error") {
     return (
-      <div className="container mx-auto max-w-md p-4">
-        <Alert variant="destructive">
-          <AlertTitle>{props.is5xx ? "サーバーエラー" : "エラー"}</AlertTitle>
-          <AlertDescription>
+      <div className="min-h-screen flex flex-col items-center justify-center p-4">
+        <Alert variant="destructive" className="justify-items-center">
+          <AlertTitle className="text-center">{props.is5xx ? "サーバーエラー" : "エラー"}</AlertTitle>
+          <AlertDescription className="justify-items-center text-center">
             {props.is5xx
               ? "サーバーで問題が発生しました。時間をおいて再度お試しください。"
               : "天気情報の取得に失敗しました。"}
@@ -62,8 +62,8 @@ export const WeatherPageView = (props: WeatherPageViewProps) => {
   // 配列のindexではなく、意味のある一意な値をReactのkeyに使う
   // これによって、リスト更新時の差分検出が正確になる
   return (
-    <div className="container mx-auto max-w-md p-4">
-      <div className="flex items-center gap-2 mb-4">
+    <div className="min-h-screen flex flex-col items-center justify-center p-4">
+      <div className="flex items-center justify-center gap-2 mb-4">
         <Link to="/">
           <Button variant="outline" size="sm">
             ← 戻る
@@ -71,10 +71,10 @@ export const WeatherPageView = (props: WeatherPageViewProps) => {
         </Link>
         <h1 className="text-2xl font-bold">{props.prefectureName}の天気</h1>
       </div>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 w-full max-w-md">
         {props.data.list.map((item) => (
           <Card key={item.dt}>
-            <CardContent className="flex items-center gap-4 p-4">
+            <CardContent className="flex items-center justify-center gap-4 p-4">
               <img
                 src={`https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png`}
                 alt="天気アイコン"
