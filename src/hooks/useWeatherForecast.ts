@@ -2,21 +2,16 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchWeatherForecast } from "@/lib/api";
 
-// 分けるかどうか悩む
-const getApiKey = (): string => {
-    const key = import.meta.env.VITE_OPENWEATHERMAP_API_KEY;
-    if(!key) {
-        throw new Error("VITE_OPENWEATHERMAP_API_KEY is not defined");
-    }
-    return key;
-};
-
-const API_KEY = getApiKey();
-
 export const useWeatherForecast = (prefectureEn: string | undefined) => {
   return useQuery({
     queryKey: ["weather", prefectureEn],
-    queryFn: () => fetchWeatherForecast(prefectureEn ?? "", API_KEY),
+    queryFn: () => {
+      const apiKey = import.meta.env.VITE_OPENWEATHERMAP_API_KEY;
+      if (!apiKey) {
+        throw new Error("VITE_OPENWEATHERMAP_API_KEY is not defined");
+      }
+      return fetchWeatherForecast(prefectureEn ?? "", apiKey);
+    },
     enabled: typeof prefectureEn === "string",
   });
 };
