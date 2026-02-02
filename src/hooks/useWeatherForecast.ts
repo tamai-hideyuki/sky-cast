@@ -13,5 +13,6 @@ export const useWeatherForecast = (prefectureEn: string | undefined) => {
       return fetchWeatherForecast(prefectureEn ?? "", apiKey);
     },
     enabled: typeof prefectureEn === "string",
+    retry: false,
   });
 };
