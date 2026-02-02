@@ -3,11 +3,13 @@ import { z } from "zod";
 /**
  * OpenWeatherAPIのレスポンス（今回使用する最小構成のもの）
  * 外部APIのため、Zodで必ず検証する
+ * 
+ * OpenWeatherMapのアイコンコードは 01d, 10n, 50d のように数字2桁 + d/nの形式のため、
  */
 const WeatherForecastItemSchema = z.object({
   dt: z.number(),
   main: z.object({ temp: z.number() }),
-  weather: z.array(z.object({ icon: z.string() })),
+  weather: z.array(z.object({ icon: z.string().regex(/^\d{2}[dn]$/) })),
 });
 
 // APIレスポンス構造に合わせたラッパー
