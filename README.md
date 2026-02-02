@@ -4,6 +4,35 @@
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white)
 
 
+## 実行方法
+
+### 1.リポジトリをクローンする
+```
+git clone https://github.com/tamai-hideyuki/sky-cast.git
+
+cd sky-cast
+```
+
+### 2.依存パッケージをインストールする
+```
+npm install
+```
+
+### 3.環境変数を設定する
+```
+cp .env.example .env
+.env ファイルを開き、VITE_OPENWEATHERMAP_API_KEY に OpenWeatherMap の API キーを設定する
+```
+
+### 4.開発サーバーを起動する
+```
+npm run dev
+```
+
+### 5.表示されたURLにブラウザでアクセスする
+
+---
+
 ## 要件・仕様、それぞれ確認後の技術選定の洗い出し
 
 ### 1.ビルドツール
@@ -129,9 +158,6 @@
 
 - 応用要件において、「同一地域への再リクエスト時はキャッシュを表示する」と明記されているため、キャッシュ戦略が設計の主題になると判断した。
 - そのため、汎用状態管理ではなく「データ取得とキャッシュに特化した」TanStack Queryを採用した。
-
-# KeyがActiveになってても反映までにラグがある？
-
 
 ### 結論として、
 
