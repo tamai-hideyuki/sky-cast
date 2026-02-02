@@ -11,6 +11,8 @@ vi.mock("@/lib/api", () => ({
 import { fetchWeatherForecast } from "@/lib/api";
 const mockFetch = vi.mocked(fetchWeatherForecast);
 
+// テストではリトライを無効化し、
+// エラー分岐をすぐに検証できるようにするため
 const createTestQueryClient = () =>
   new QueryClient({
     defaultOptions: {
