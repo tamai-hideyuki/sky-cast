@@ -6,8 +6,8 @@ import { WeatherPageView } from "./WeatherPageView";
 export const WeatherPage = () => {
   const { prefectureEn } = useParams<{ prefectureEn: string }>();
 
-  // 毎回 O(n) 探索が走るのが気になる
-  // 配列長が増えるとコストが増加し、かつ再レンダリング時にも毎回実行してしまう
+  // 現状は配列長が小さいのでfindを使用しています
+  // 対象が増える場合はMap化などを検討します
   const currentPrefecture = PREFECTURES.find(
     (prefecture) => prefecture.nameEn === prefectureEn,
   );
