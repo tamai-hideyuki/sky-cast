@@ -4,7 +4,7 @@
 ### 開発言語： TypeScript
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white)
 
-### フレームワーク・タイブラリ
+### フレームワーク・ライブラリ
 ![React](https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=black)
 ![React Router](https://img.shields.io/badge/-React_Router-CA4245?logo=reactrouter&logoColor=white)
 ![TanStack Query](https://img.shields.io/badge/-TanStack_Query-FF4154?logo=reactquery&logoColor=white)
