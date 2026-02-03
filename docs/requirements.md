@@ -11,7 +11,7 @@
 
 ### 天気画面
 
-- 画面表示時、 5 day weather forecast API（https://openweathermap.org/forecast5#5days）を呼び出し、リクエストパラメータは以下を適用する
+- 画面表示時、 5 day weather forecast API（[https://openweathermap.org/forecast5#5days](https://openweathermap.org/forecast5#5days)）を呼び出し、リクエストパラメータは以下を適用する
 
 | q | ホーム画面で選択された地域（ `Tokyo` `Hyogo` `Oita` `Hokkaido` ） |
 | --- | --- |
