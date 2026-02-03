@@ -8,7 +8,7 @@ import type { WeatherForecastResponse } from "@/lib/api";
 
 type WeatherPageViewProps =
   | { status: "loading" }
-  | { status: "error"; is5xx: boolean }
+  | { status: "error"; variant: "server" | "generic" }
   | {
       status: "success";
       prefectureName: string;
@@ -35,10 +35,10 @@ export const WeatherPageView = (props: WeatherPageViewProps) => {
       <div className="min-h-screen flex flex-col items-center justify-center p-4">
         <Alert variant="destructive" className="justify-items-center">
           <AlertTitle className="text-center">
-            {props.is5xx ? "サーバーエラー" : "エラー"}
+            {props.variant === "server" ? "サーバーエラー" : "エラー"}
           </AlertTitle>
           <AlertDescription className="justify-items-center text-center">
-            {props.is5xx
+            {props.variant === "server"
               ? "サーバーで問題が発生しました。時間をおいて再度お試しください。"
               : "天気情報の取得に失敗しました。"}
           </AlertDescription>

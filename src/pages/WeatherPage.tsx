@@ -20,7 +20,7 @@ export const WeatherPage = () => {
     useWeatherForecast(validPrefectureEn);
 
   if (!currentPrefecture) {
-    return <WeatherPageView status="error" is5xx={false} />;
+    return <WeatherPageView status="error" variant="generic" />;
   }
 
   if (isLoading) {
@@ -37,7 +37,9 @@ export const WeatherPage = () => {
       typeof error.status === "number" &&
       error.status >= 500;
 
-    return <WeatherPageView status="error" is5xx={is5xx} />;
+    return (
+      <WeatherPageView status="error" variant={is5xx ? "server" : "generic"} />
+    );
   }
 
   // 到達しないはずだが、型ガードとして

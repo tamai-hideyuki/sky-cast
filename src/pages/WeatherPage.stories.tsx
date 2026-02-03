@@ -44,13 +44,13 @@ export const Loading: Story = {
 export const ServerError: Story = {
   args: {
     status: "error",
-    is5xx: true,
+    variant: "server",
   },
 };
 
 export const UnknownError: Story = {
   args: {
     status: "error",
-    is5xx: false,
+    variant: "generic",
   },
 };
