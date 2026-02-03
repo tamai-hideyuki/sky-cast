@@ -12,16 +12,16 @@ const renderHomePage = () =>
   );
 
 describe("HomePage", () => {
-    it.each([
-        ["東京", "/Tokyo"],
-        ["兵庫", "/Hyogo"],
-        ["大分", "/Oita"],
-        ["北海道", "/Hokkaido"],
-    ])("地域 「%s」はパス「%s」にリンクしている", (label, href) => {
-        renderHomePage();
-        const link = screen.getByRole("link", { name: label });
-        expect(link).toHaveAttribute("href", href);
-    });
+  it.each([
+    ["東京", "/Tokyo"],
+    ["兵庫", "/Hyogo"],
+    ["大分", "/Oita"],
+    ["北海道", "/Hokkaido"],
+  ])("地域 「%s」はパス「%s」にリンクしている", (label, href) => {
+    renderHomePage();
+    const link = screen.getByRole("link", { name: label });
+    expect(link).toHaveAttribute("href", href);
+  });
 
   it("仕様で定められた4つの地域名がすべて表示されること", () => {
     renderHomePage();

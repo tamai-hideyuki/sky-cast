@@ -52,7 +52,7 @@ describe("useWeatherForecast", () => {
     expect(mockFetch).not.toHaveBeenCalled();
   });
 
-  it("APIがエラーを返すとデータが取得できないこと", async () => {
+  it("APIがエラーを返すとエラー状態になること", async () => {
     mockFetch.mockRejectedValue({ status: 500, message: "API error: 500" });
 
     const { result } = renderHook(() => useWeatherForecast("Tokyo"), {

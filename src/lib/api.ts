@@ -62,4 +62,4 @@ export const fetchWeatherForecast = async (
 
   const data: unknown = await response.json();
   return WeatherForecastResponseSchema.parse(data);
-};;
+};

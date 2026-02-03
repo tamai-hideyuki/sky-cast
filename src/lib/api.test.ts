@@ -30,7 +30,7 @@ describe("fetchWeatherForecast", () => {
     );
   });
 
-  it("成功時にレスポンスを返す", async () => {
+  it("成功時にレスポンスを返すこと", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
       new Response(JSON.stringify(mockResponse), { status: 200 }),
     );
@@ -40,7 +40,7 @@ describe("fetchWeatherForecast", () => {
     expect(result).toStrictEqual(mockResponse);
   });
 
-  it("HTTPエラー時にrejectされる", async () => {
+  it("HTTPエラー時にrejectされること", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
       new Response(null, { status: 500 }),
     );
@@ -53,7 +53,7 @@ describe("fetchWeatherForecast", () => {
     });
   });
 
-  it("JSON構造が不正な場合rejectされる", async () => {
+  it("JSON構造が不正な場合rejectされること", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
       new Response(JSON.stringify({ invalid: true }), { status: 200 }),
     );
