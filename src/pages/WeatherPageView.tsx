@@ -6,11 +6,6 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { formatDateTime } from "@/lib/date";
 import type { WeatherForecastResponse } from "@/lib/api";
 
-// statusフィールドを判別子として使うUnion型
-// これにより
-// loading状態のときにdataやis5xxにアクセスしようとするとコンパイルエラーになる
-// 各状態で必要なpropsだけを強制でき、不整合な組み合わせを型レベルで防止する
-// if (props.status === "loading")の後のブロックでは、TypeScriptが自動的に型を絞り込む
 type WeatherPageViewProps =
   | { status: "loading" }
   | { status: "error"; is5xx: boolean }
@@ -20,12 +15,7 @@ type WeatherPageViewProps =
       data: WeatherForecastResponse;
     };
 
-// ガードパターンで条件分岐
-// loading → error → success の順に早期return
-// if/else if/elseのネストではなく、ガード節で先に異常系を処理して抜けるように
-//
-// 各状態のレンダリングが独立したブロックになり、読みやすいかも
-// 最後に残るreturnが正常系であることが自明になる
+// ガード節で状態ごとに早期returnし、正常系を最後に残す
 export const WeatherPageView = (props: WeatherPageViewProps) => {
   if (props.status === "loading") {
     return (
@@ -44,7 +34,9 @@ export const WeatherPageView = (props: WeatherPageViewProps) => {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-4">
         <Alert variant="destructive" className="justify-items-center">
-          <AlertTitle className="text-center">{props.is5xx ? "サーバーエラー" : "エラー"}</AlertTitle>
+          <AlertTitle className="text-center">
+            {props.is5xx ? "サーバーエラー" : "エラー"}
+          </AlertTitle>
           <AlertDescription className="justify-items-center text-center">
             {props.is5xx
               ? "サーバーで問題が発生しました。時間をおいて再度お試しください。"
@@ -58,9 +50,7 @@ export const WeatherPageView = (props: WeatherPageViewProps) => {
     );
   }
 
-  // APIが返すUnixタイムスタンプは各予報データで一意のもの
-  // 配列のindexではなく、意味のある一意な値をReactのkeyに使う
-  // これによって、リスト更新時の差分検出が正確になる
+  // リスト更新時の差分検出を正確にするため、配列のindexではなく、意味のある一意な値をReactのkeyに使う
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-4">
       <div className="flex items-center justify-center gap-2 mb-4">
