@@ -26,7 +26,7 @@ beforeEach(() => {
 });
 
 describe("useWeatherForecast", () => {
-  it("都道府県名を渡すとAPIが呼ばれ、取得データがそのまま返される", async () => {
+  it("都道府県名を渡すとAPIが呼ばれ、取得データがそのまま返されること", async () => {
     const mockData = {
       list: [
         { dt: 1706616000, main: { temp: 8.5 }, weather: [{ icon: "01d" }] },
@@ -44,7 +44,7 @@ describe("useWeatherForecast", () => {
     expect(result.current.data).toStrictEqual(mockData);
   });
 
-  it("undefinedを渡すとクエリが実行されない", () => {
+  it("undefinedを渡すとクエリが実行されないこと", () => {
     renderHook(() => useWeatherForecast(undefined), {
       wrapper: createWrapper(),
     });
@@ -52,7 +52,7 @@ describe("useWeatherForecast", () => {
     expect(mockFetch).not.toHaveBeenCalled();
   });
 
-  it("APIがエラーを返すとデータが取得できない", async () => {
+  it("APIがエラーを返すとエラー状態になること", async () => {
     mockFetch.mockRejectedValue({ status: 500, message: "API error: 500" });
 
     const { result } = renderHook(() => useWeatherForecast("Tokyo"), {
@@ -61,5 +61,17 @@ describe("useWeatherForecast", () => {
     await waitFor(() => expect(result.current.isError).toBe(true));
 
     expect(result.current.data).toBeUndefined();
+  });
+
+  it("APIが失敗しても再実行されないこと", async () => {
+    mockFetch.mockRejectedValue(new Error("API error"));
+
+    const { result } = renderHook(() => useWeatherForecast("Tokyo"), {
+      wrapper: createWrapper(),
+    });
+
+    await waitFor(() => expect(result.current.isError).toBe(true));
+
+    expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 });

@@ -1,5 +1,5 @@
 // リスト表示するものが日本だけだったので、都道府県という意味でこの名称にしています。
-export type Prefecture = {
+type Prefecture = {
   nameJa: string;
   nameEn: string;
 };

@@ -7,7 +7,7 @@ import { z } from "zod";
 const WeatherForecastItemSchema = z.object({
   dt: z.number(),
   main: z.object({ temp: z.number() }),
-  weather: z.array(z.object({ icon: z.string() })),
+  weather: z.array(z.object({ icon: z.string().regex(/^\d{2}[dn]$/) })),
 });
 
 // APIレスポンス構造に合わせたラッパー
@@ -47,6 +47,8 @@ export const fetchWeatherForecast = async (
     APPID: apiKey,
   });
 
+  // サーバーが応答しない場合UIが長時間ハングするため、その対応が必要ですが、
+  // 構成のシンプルさを優先し、タイムアウト制御やエラークラスの抽象化は行っていません
   const response = await fetch(`${BASE_URL}?${params.toString()}`);
 
   if (!response.ok) {

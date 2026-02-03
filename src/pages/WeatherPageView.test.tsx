@@ -37,7 +37,7 @@ describe("WeatherPageView", () => {
 
   describe("error状態（5xx）", () => {
     it("サーバーエラーのタイトルと案内メッセージが表示されること", () => {
-      renderView({ status: "error", is5xx: true });
+      renderView({ status: "error", variant: "server" });
 
       expect(screen.getByText("サーバーエラー")).toBeInTheDocument();
       expect(
@@ -48,14 +48,14 @@ describe("WeatherPageView", () => {
     });
 
     it("ホームへの導線が提供されること", () => {
-      renderView({ status: "error", is5xx: true });
+      renderView({ status: "error", variant: "server" });
 
       const homeLink = screen.getByRole("link", { name: "ホームに戻る" });
       expect(homeLink).toHaveAttribute("href", "/");
     });
 
     it("天気データは表示されないこと", () => {
-      renderView({ status: "error", is5xx: true });
+      renderView({ status: "error", variant: "server" });
 
       expect(screen.queryByText(/°C/)).not.toBeInTheDocument();
       expect(screen.queryByAltText("天気アイコン")).not.toBeInTheDocument();
@@ -64,7 +64,7 @@ describe("WeatherPageView", () => {
 
   describe("error状態（5xx以外）", () => {
     it("汎用エラーのタイトルと案内メッセージが表示されること", () => {
-      renderView({ status: "error", is5xx: false });
+      renderView({ status: "error", variant: "generic" });
 
       expect(screen.getByText("エラー")).toBeInTheDocument();
       expect(
@@ -73,7 +73,7 @@ describe("WeatherPageView", () => {
     });
 
     it("サーバーエラー固有のメッセージは表示されないこと", () => {
-      renderView({ status: "error", is5xx: false });
+      renderView({ status: "error", variant: "generic" });
 
       expect(screen.queryByText("サーバーエラー")).not.toBeInTheDocument();
     });

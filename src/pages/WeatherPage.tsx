@@ -6,11 +6,22 @@ import { WeatherPageView } from "./WeatherPageView";
 export const WeatherPage = () => {
   const { prefectureEn } = useParams<{ prefectureEn: string }>();
 
+  // 現状は配列長が小さいのでfindを使用しています
+  // 対象が増える場合はMap化などを検討します
   const currentPrefecture = PREFECTURES.find(
     (prefecture) => prefecture.nameEn === prefectureEn,
   );
-  
-  const { data, isLoading, isError, error } = useWeatherForecast(prefectureEn);
+
+  // 許可リストにない地域名の場合、APIを呼ばずにエラー表示
+  // 不正なパラメータによるAPIリクエストの消費を防ぐため
+  const validPrefectureEn = currentPrefecture?.nameEn;
+
+  const { data, isLoading, isError, error } =
+    useWeatherForecast(validPrefectureEn);
+
+  if (!currentPrefecture) {
+    return <WeatherPageView status="error" variant="generic" />;
+  }
 
   if (isLoading) {
     return <WeatherPageView status="loading" />;
@@ -26,7 +37,9 @@ export const WeatherPage = () => {
       typeof error.status === "number" &&
       error.status >= 500;
 
-    return <WeatherPageView status="error" is5xx={is5xx} />;
+    return (
+      <WeatherPageView status="error" variant={is5xx ? "server" : "generic"} />
+    );
   }
 
   // 到達しないはずだが、型ガードとして
@@ -36,9 +49,7 @@ export const WeatherPage = () => {
     );
   }
 
-  const prefectureName = currentPrefecture
-    ? currentPrefecture.nameJa
-    : (prefectureEn ?? "");
+  const prefectureName = currentPrefecture.nameJa;
 
   return (
     <WeatherPageView

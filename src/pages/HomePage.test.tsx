@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { HomePage } from "./HomePage";
 
-// 共通関数：　HomePageをRouterが存在する前提のテスト用React環境で描画するためのもの
+// Router前提のHomePageを描画するためのテスト用helper
 const renderHomePage = () =>
   render(
     <MemoryRouter>
@@ -12,16 +12,16 @@ const renderHomePage = () =>
   );
 
 describe("HomePage", () => {
-    it.each([
-        ["東京", "/Tokyo"],
-        ["兵庫", "/Hyogo"],
-        ["大分", "/Oita"],
-        ["北海道", "/Hokkaido"],
-    ])("地域 「%s」はパス「%s」にリンクしている", (label, href) => {
-        renderHomePage();
-        const link = screen.getByRole("link", { name: label });
-        expect(link).toHaveAttribute("href", href);
-    });
+  it.each([
+    ["東京", "/Tokyo"],
+    ["兵庫", "/Hyogo"],
+    ["大分", "/Oita"],
+    ["北海道", "/Hokkaido"],
+  ])("地域 「%s」はパス「%s」にリンクしている", (label, href) => {
+    renderHomePage();
+    const link = screen.getByRole("link", { name: label });
+    expect(link).toHaveAttribute("href", href);
+  });
 
   it("仕様で定められた4つの地域名がすべて表示されること", () => {
     renderHomePage();

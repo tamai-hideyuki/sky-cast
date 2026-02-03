@@ -1,7 +1,7 @@
-// toLocaleStringは微妙な誤差が出る可能性がありますが、
-// 今回は表示用途のみで、フォーマットに関する明確な仕様やテスト要件がなかったため、
-// 実装コストと可読性を優先して toLocaleString を採用しました。
-
+// toLocaleStringは環境差によって、微妙な誤差が出る可能性がありますが、
+// 本アプリでは「表示用途のみ」であり、
+// フォーマットの厳密な仕様・テスト要件が存在しないため採用しています
+// 厳密な日付制御が必要になった場合は date-fns 等の導入を検討
 type UnixSeconds = number;
 
 export const formatDateTime = (unixSeconds: UnixSeconds): string => {
