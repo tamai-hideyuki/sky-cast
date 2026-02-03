@@ -4,6 +4,20 @@
 ### 開発言語： TypeScript
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white)
 
+### フレームワーク・タイブラリ
+![React](https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=black)
+![React Router](https://img.shields.io/badge/-React_Router-CA4245?logo=reactrouter&logoColor=white)
+![TanStack Query](https://img.shields.io/badge/-TanStack_Query-FF4154?logo=reactquery&logoColor=white)
+### ビルド・スタイル
+![Vite](https://img.shields.io/badge/-Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/-Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+### テスト・品質
+![Vitest](https://img.shields.io/badge/-Vitest-6E9F18?logo=vitest&logoColor=white)
+![Testing Library](https://img.shields.io/badge/-Testing_Library-E33332?logo=testinglibrary&logoColor=white)
+![Storybook](https://img.shields.io/badge/-Storybook-FF4785?logo=storybook&logoColor=white)
+![ESLint](https://img.shields.io/badge/-ESLint-4B32C3?logo=eslint&logoColor=white)
+### その他
+![Zod](https://img.shields.io/badge/-Zod-3E67B1?logo=zod&logoColor=white)
 
 ## 実行方法
 

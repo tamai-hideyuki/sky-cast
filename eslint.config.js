@@ -10,7 +10,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 
 // shadcn/ui が生成するコンポーネントは公式パターンとして
 // コンポーネントと関数を同一ファイルからexportするため、react-refreshルールを除外しました
-export default defineConfig([globalIgnores(['dist', 'src/components/ui']), {
+export default defineConfig([globalIgnores(['dist', 'src/components/ui', 'storybook-static']), {
   files: ['**/*.{ts,tsx}'],
   extends: [
     js.configs.recommended,
